@@ -44,6 +44,7 @@
       },
     };
   </script>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -55,7 +56,8 @@
     au contenu</a>
 
   <!-- En-tête -->
-  <header class="sticky top-0 z-40 bg-paper border-b border-line">
+  <header class="site-header sticky top-0 z-40 bg-paper border-b border-line">
+    <span class="scroll-progress" aria-hidden="true"></span>
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
       <a href="#" class="flex items-center gap-3" aria-label="ETS BS — Accueil">
         <!-- Remplacer par le logo : <img src="assets/img/logo.svg" alt="ETS BS" class="h-8 w-auto"> -->
@@ -97,39 +99,78 @@
   <main id="contenu">
 
     <!-- Hero -->
-    <section class="border-b border-line">
-      <div
-        class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 grid gap-12 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-7">
-          <p class="eyebrow">Rouiba, Alger — depuis 2008</p>
-          <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight leading-[1.05]">
-            Maintenance thermique et solutions industrielles.
+    <!-- Photo : assets/img/hero.png. Idéalement une photo paysage d'au moins 2000 px de large, sujet à droite. -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/img/hero.png" alt="Chaufferie industrielle installée par ETS BS" loading="eager"
+          fetchpriority="high">
+      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-inner max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl" data-stagger="hero">
+          <p class="eyebrow eyebrow-dark">Rouiba, Alger — depuis 2008</p>
+          <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[3.9rem] font-bold tracking-tight leading-[1.04] text-white">
+            Maintenance thermique et solutions <span class="text-accent">industrielles.</span>
           </h1>
-          <p class="mt-6 text-lg text-muted max-w-xl leading-relaxed">
+          <p class="mt-6 text-lg text-white/70 max-w-xl leading-relaxed">
             Brûleurs et chaudières industrielles, réseaux de vapeur, d'eau et de gaz, tuyauterie en tube noir, inox et
             PPR. Nous accompagnons les industriels algériens de l'étude à la mise en service.
           </p>
           <div class="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" class="btn btn-primary inline-flex">Demander un devis</a>
-            <a href="tel:+213550483353" class="btn btn-outline inline-flex">Appeler le 0550 48 33 53</a>
+            <a href="#contact" class="btn btn-primary inline-flex">Demander un devis
+              <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </a>
+            <a href="tel:+213550483353" class="btn btn-outline-light inline-flex">Appeler le 0550 48 33 53</a>
           </div>
         </div>
-        <div class="lg:col-span-5">
-          <div class="ph aspect-[4/5]">
-            <img src="assets/img/hero.png" alt="Chaufferie industrielle installée par ETS BS" loading="eager">
-            <span class="ph-label">hero.png<br>Photo — chaufferie industrielle<br>1200 × 1500</span>
+
+        <div class="hero-foot">
+          <div class="hero-badge reveal" style="--d: 0.7s">
+            <span class="hero-badge-mark" aria-hidden="true"></span>
+            <span>
+              <small>Partenaire officiel</small>
+              <strong>Viessmann</strong>
+            </span>
           </div>
+          <a href="#a-propos" class="hero-scroll reveal" style="--d: 0.85s">
+            <span class="hero-scroll-line" aria-hidden="true"></span>
+            Découvrir
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- Bandeau des domaines d'intervention -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Brûleurs industriels</span>
+        <span>Chaudières vapeur et eau chaude</span>
+        <span>Réseaux vapeur, eau et gaz</span>
+        <span>Tuyauterie inox et PPR</span>
+        <span>Protection incendie</span>
+        <span>Groupes de froid</span>
+        <span>Armoires de commande</span>
+        <span>Brûleurs industriels</span>
+        <span>Chaudières vapeur et eau chaude</span>
+        <span>Réseaux vapeur, eau et gaz</span>
+        <span>Tuyauterie inox et PPR</span>
+        <span>Protection incendie</span>
+        <span>Groupes de froid</span>
+        <span>Armoires de commande</span>
+      </div>
+    </div>
+
     <!-- Chiffres clés -->
     <section aria-label="Chiffres clés" class="border-b border-line">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <dl class="grid grid-cols-2 lg:grid-cols-4">
+        <dl class="grid grid-cols-2 lg:grid-cols-4" data-stagger>
           <div class="stat">
             <dt class="stat-label">Années d'expertise</dt>
-            <dd class="stat-value">17</dd>
+            <dd class="stat-value" data-count="17">17</dd>
           </div>
           <div class="stat">
             <dt class="stat-label">Année de création</dt>
@@ -137,7 +178,7 @@
           </div>
           <div class="stat">
             <dt class="stat-label">Attestations de bonne exécution</dt>
-            <dd class="stat-value">10+</dd>
+            <dd class="stat-value" data-count="10" data-suffix="+">10+</dd>
           </div>
           <div class="stat">
             <dt class="stat-label">Partenaire officiel</dt>
@@ -149,40 +190,63 @@
 
     <!-- À propos -->
     <section id="a-propos" class="section">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-3">
-          <p class="eyebrow">01 — À propos</p>
-        </div>
-        <div class="lg:col-span-9 grid gap-10 md:grid-cols-2">
-          <div>
-            <h2 class="section-title">Excellence en solutions thermiques industrielles.</h2>
-            <div class="mt-6 space-y-4 text-muted leading-relaxed">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid gap-14 lg:gap-20 lg:grid-cols-12 lg:items-center">
+          <div class="about-text lg:col-span-6 lg:order-2">
+            <p class="eyebrow">01 — À propos</p>
+            <h2 class="section-title mt-6">Excellence en solutions thermiques industrielles.</h2>
+            <div class="mt-6 space-y-4 text-muted leading-relaxed reveal" style="--d: 0.1s">
               <p>Fondée en 2008, ETS BS s'est imposée comme un acteur majeur de l'expertise thermique industrielle en
                 Algérie. Notre savoir-faire englobe la maintenance des brûleurs et des chaudières industrielles, ainsi
                 que l'installation de réseaux de vapeur, d'eau et de gaz, et la tuyauterie en tube noir, inox et PPR.
               </p>
-              <p>Forts de 17 ans d'expérience auprès des leaders industriels, nous transformons vos défis techniques
-                complexes en solutions performantes et durables, alliant expertise technique approfondie et
-                accompagnement personnalisé.</p>
+              <p>Forts de 17 ans d'expérience auprès des leaders industriels, nous accompagnons chaque projet avec une
+                expertise technique approfondie et un suivi personnalisé.</p>
             </div>
-            <div class="mt-8 pt-6 border-t border-line">
-              <h3 class="text-sm font-semibold">Nos valeurs</h3>
-              <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-                <li>Qualité</li>
-                <li>Innovation</li>
-                <li>Collaboration</li>
-                <li>Intégrité</li>
-                <li>Adaptabilité</li>
-                <li>Responsabilité</li>
-                <li>Excellence opérationnelle</li>
-                <li>Orientation client</li>
-              </ul>
+            <ul class="about-points reveal" style="--d: 0.2s">
+              <li><span>Étude</span>Diagnostic et conception</li>
+              <li><span>Réalisation</span>Installation et raccordement</li>
+              <li><span>Suivi</span>Maintenance et assistance</li>
+            </ul>
+            <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 reveal" style="--d: 0.3s">
+              <a href="#services" class="btn btn-outline inline-flex">Nos services</a>
+              <a href="#contact" class="text-link">Parler de votre projet
+                <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                  stroke-width="1.6" aria-hidden="true">
+                  <path d="M2 8h11M9 4l4 4-4 4" />
+                </svg>
+              </a>
             </div>
           </div>
-          <div class="ph aspect-[4/5] md:aspect-auto md:min-h-full">
-            <img src="assets/img/a-propos.png" alt="Équipe ETS BS en intervention sur site" loading="lazy">
-            <span class="ph-label">a-propos.jpg<br>Photo — équipe sur site<br>1200 × 1500</span>
+
+          <div class="about-media lg:col-span-6 lg:order-1">
+            <div class="ph aspect-[4/5] md:aspect-[16/10] lg:aspect-[4/5] reveal-img">
+              <img src="assets/img/a-propos.png" alt="Équipe ETS BS en intervention sur site" loading="lazy">
+              <span class="ph-label">a-propos.png<br>Photo — équipe sur site<br>1200 × 1500</span>
+            </div>
+            <div class="about-card reveal" style="--d: 0.35s">
+              <p class="about-card-label">Notre mission</p>
+              <p class="about-card-text">Transformer vos défis techniques complexes en solutions performantes et
+                durables.</p>
+            </div>
           </div>
+        </div>
+
+        <div class="values">
+          <div class="values-head">
+            <h3 class="values-title reveal">Nos valeurs</h3>
+            <p class="text-muted reveal" style="--d: 0.08s">Les principes qui guident chacune de nos interventions.</p>
+          </div>
+          <ul class="values-grid" data-stagger>
+            <li><span>01</span>Qualité</li>
+            <li><span>02</span>Innovation</li>
+            <li><span>03</span>Collaboration</li>
+            <li><span>04</span>Intégrité</li>
+            <li><span>05</span>Adaptabilité</li>
+            <li><span>06</span>Responsabilité</li>
+            <li><span>07</span>Excellence opérationnelle</li>
+            <li><span>08</span>Orientation client</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -190,7 +254,7 @@
     <!-- Services -->
     <section id="services" class="section bg-surface border-y border-line">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid gap-10 lg:grid-cols-12">
+        <div class="grid gap-6 lg:gap-10 lg:grid-cols-12">
           <div class="lg:col-span-3">
             <p class="eyebrow">02 — Services</p>
           </div>
@@ -199,7 +263,7 @@
           </div>
         </div>
 
-        <div class="mt-12 grid gap-px bg-line border border-line md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-12 grid gap-px bg-line border border-line md:grid-cols-2 lg:grid-cols-3" data-stagger>
           <article class="service">
             <span class="service-num">01</span>
             <h3 class="service-title">Protection incendie</h3>
@@ -262,14 +326,14 @@
 
     <!-- Pourquoi nous choisir -->
     <section id="pourquoi" class="section bg-ink text-white">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid gap-10 lg:grid-cols-12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid gap-6 lg:gap-10 lg:grid-cols-12">
         <div class="lg:col-span-3">
           <p class="eyebrow eyebrow-dark">03 — Pourquoi nous choisir</p>
         </div>
         <div class="lg:col-span-9">
           <h2 class="section-title max-w-2xl">Un partenaire fiable, de l'étude au suivi.</h2>
 
-          <div class="mt-12 grid gap-x-10 sm:grid-cols-2">
+          <div class="mt-12 grid gap-x-10 sm:grid-cols-2" data-stagger>
             <div class="reason">
               <h3 class="reason-title">Expérience prouvée</h3>
               <p class="reason-text">17 ans d'expertise sur le marché, auprès des leaders industriels en Algérie.</p>
@@ -291,7 +355,7 @@
 
           <div class="mt-14">
             <h3 class="text-sm font-mono uppercase tracking-[0.14em] text-white/60">Nos engagements</h3>
-            <ol class="mt-5 grid gap-px bg-white/15 border border-white/15 md:grid-cols-3">
+            <ol class="mt-5 grid gap-px bg-white/15 border border-white/15 md:grid-cols-3" data-stagger>
               <li class="bg-ink p-6">
                 <span class="font-mono text-sm text-accent">01</span>
                 <p class="mt-3 leading-relaxed">Respect des normes de sécurité et des réglementations industrielles.</p>
@@ -314,7 +378,7 @@
     <!-- Pour chaque projet : déposer la photo dans assets/img/realisations/ avec le nom indiqué, puis modifier le titre et la catégorie. -->
     <section id="realisations" class="section">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid gap-10 lg:grid-cols-12">
+        <div class="grid gap-6 lg:gap-10 lg:grid-cols-12">
           <div class="lg:col-span-3">
             <p class="eyebrow">04 — Réalisations</p>
           </div>
@@ -323,8 +387,8 @@
           </div>
         </div>
 
-        <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          <figure>
+        <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+          <figure class="project">
             <div class="ph aspect-[4/3]">
               <img src="assets/img/realisations/projet-1.png" alt="Installation d'une chaufferie vapeur" loading="lazy">
               <span class="ph-label">realisations/projet-1.jpg<br>1200 × 900</span>
@@ -334,7 +398,7 @@
               <span class="project-title">Installation d'une chaufferie vapeur</span>
             </figcaption>
           </figure>
-          <figure>
+          <figure class="project">
             <div class="ph aspect-[4/3]">
               <img src="assets/img/realisations/projet-2.png" alt="Réseau anti-incendie" loading="lazy">
               <span class="ph-label">realisations/projet-2.png<br>1200 × 900</span>
@@ -344,7 +408,7 @@
               <span class="project-title">Réseau anti-incendie</span>
             </figcaption>
           </figure>
-          <figure>
+          <figure class="project">
             <div class="ph aspect-[4/3]">
               <img src="assets/img/realisations/projet-3.png" alt="Tuyauterie inox et calorifugeage" loading="lazy">
               <span class="ph-label">realisations/projet-3.png<br>1200 × 900</span>
@@ -354,7 +418,7 @@
               <span class="project-title">Tuyauterie inox et calorifugeage</span>
             </figcaption>
           </figure>
-          <figure>
+          <figure class="project">
             <div class="ph aspect-[4/3]">
               <img src="assets/img/realisations/projet-4.png" alt="Maintenance de brûleurs industriels" loading="lazy">
               <span class="ph-label">realisations/projet-4.png<br>1200 × 900</span>
@@ -364,7 +428,7 @@
               <span class="project-title">Maintenance de brûleurs industriels</span>
             </figcaption>
           </figure>
-          <figure>
+          <figure class="project">
             <div class="ph aspect-[4/3]">
               <img src="assets/img/realisations/projet-5.png" alt="Armoire de commande pour chaudière" loading="lazy">
               <span class="ph-label">realisations/projet-5.png<br>1200 × 900</span>
@@ -374,7 +438,7 @@
               <span class="project-title">Armoire de commande pour chaudière</span>
             </figcaption>
           </figure>
-          <figure>
+          <figure class="project">
             <div class="ph aspect-[4/3]">
               <img src="assets/img/realisations/projet-6.png" alt="Installation d'un groupe de froid" loading="lazy">
               <span class="ph-label">realisations/projet-6.png<br>1200 × 900</span>
@@ -390,12 +454,12 @@
 
     <!-- Partenaires -->
     <section id="partenaires" class="section border-t border-line">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid gap-10 lg:grid-cols-12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid gap-6 lg:gap-10 lg:grid-cols-12">
         <div class="lg:col-span-3">
           <p class="eyebrow">05 — Partenaires</p>
         </div>
         <div class="lg:col-span-9">
-          <div class="grid gap-8 md:grid-cols-12 md:items-center pb-12 border-b border-line">
+          <div class="grid gap-8 md:grid-cols-12 md:items-center pb-12 border-b border-line reveal">
             <div class="md:col-span-4">
               <div class="logo-slot h-28 bg-white">
                 <img src="assets/img/partenaires/viessmann.png" alt="Viessmann" loading="lazy">
@@ -415,7 +479,7 @@
           <div class="mt-12 grid gap-12 md:grid-cols-2">
             <div>
               <h3 class="text-lg font-semibold">Organismes de contrôle</h3>
-              <dl class="mt-5 partner-list">
+              <dl class="mt-5 partner-list" data-stagger>
                 <div>
                   <dt>DGM</dt>
                   <dd>Direction Générale des Mines — organisme algérien officiel.</dd>
@@ -432,7 +496,7 @@
             </div>
             <div>
               <h3 class="text-lg font-semibold">Collaborateurs externes</h3>
-              <dl class="mt-5 partner-list">
+              <dl class="mt-5 partner-list" data-stagger>
                 <div>
                   <dt>ECFERAL</dt>
                   <dd>Fabricant algérien de chaudières et réservoirs sous pression.</dd>
@@ -460,7 +524,7 @@
     <!-- Déposer les logos dans assets/img/clients/ (PNG ou SVG, fond transparent). Le nom s'affiche tant que le logo est absent. -->
     <section id="references" class="section bg-surface border-y border-line">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid gap-10 lg:grid-cols-12">
+        <div class="grid gap-6 lg:gap-10 lg:grid-cols-12">
           <div class="lg:col-span-3">
             <p class="eyebrow">06 — Références</p>
           </div>
@@ -471,7 +535,7 @@
           </div>
         </div>
 
-        <ul class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-line border border-line">
+        <ul class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-line border border-line" data-stagger>
           <li class="logo-slot h-28 bg-paper"><img src="assets/img/clients/ramy.png" alt="Ramy" loading="lazy"><span
               class="logo-name">Ramy</span></li>
           <li class="logo-slot h-28 bg-paper"><img src="assets/img/clients/biopharm.png" alt="Biopharm"
@@ -499,7 +563,7 @@
     <!-- Contact -->
     <section id="contact" class="section">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid gap-10 lg:grid-cols-12">
+        <div class="grid gap-6 lg:gap-10 lg:grid-cols-12">
           <div class="lg:col-span-3">
             <p class="eyebrow">07 — Contact</p>
           </div>
@@ -511,7 +575,7 @@
         </div>
 
         <div class="mt-12 grid gap-12 lg:grid-cols-12">
-          <div class="lg:col-span-4 space-y-8">
+          <div class="lg:col-span-4 space-y-8" data-stagger>
             <div>
               <h3 class="contact-label">Téléphone</h3>
               <ul class="mt-2 space-y-1 text-lg">
@@ -536,7 +600,7 @@
 
           <!-- Formspree : créer un formulaire sur https://formspree.io (adresse de réception : omni.contact.dz@gmail.com) puis remplacer VOTRE_ID ci-dessous. -->
           <form id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="POST"
-            class="lg:col-span-8 grid gap-5 sm:grid-cols-2 border border-line bg-white p-6 sm:p-8" novalidate>
+            class="lg:col-span-8 grid gap-5 sm:grid-cols-2 border border-line bg-white p-6 sm:p-8 reveal" style="--d: 0.15s" novalidate>
             <input type="hidden" name="_subject" value="Nouvelle demande depuis le site ETS BS">
             <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -582,7 +646,7 @@
         </div>
 
         <!-- Pour un point exact : Google Maps > Partager > Intégrer une carte, puis copier l'URL "src" ici. -->
-        <div class="mt-12 border border-line h-80 sm:h-96 bg-surface">
+        <div class="mt-12 border border-line h-80 sm:h-96 bg-surface reveal">
           <iframe title="Localisation ETS BS — Rouiba, Alger"
             src="https://maps.google.com/maps?q=Rouiba%2C%20Alger%2C%20Alg%C3%A9rie&z=14&output=embed"
             class="w-full h-full grayscale-[40%]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -616,6 +680,11 @@
       </div>
     </div>
   </footer>
+
+  <div class="callbar" id="callbar">
+    <a href="tel:+213550483353">Appeler</a>
+    <a href="#contact" class="callbar-primary">Demander un devis</a>
+  </div>
 
 </body>
 
